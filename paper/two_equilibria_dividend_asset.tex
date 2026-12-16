@@ -1,0 +1,862 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+% Latin Modern is used when it is installed; the paper also builds without it.
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\emergencystretch=2em
+\allowdisplaybreaks[1]
+
+\hypersetup{pdfauthor={Tohid Atashbar},
+  pdftitle={Two Equilibria at One Asset Price in an Overlapping-Generations Economy with Capital and a Dividend-Paying Asset}}
+
+\title{Two Equilibria at One Asset Price in an Overlapping-Generations\\ Economy with Capital and a Dividend-Paying Asset}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version 1.0, 16 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent In Tirole's (1985) overlapping-generations economy with capital and a dividend-paying asset, the
+characterization by Pham and Toda assumes that saving rises with the interest rate; each equilibrium is
+then determined by its initial asset price. We study the case in which the old are more risk averse than with
+log utility, so that saving falls with the interest rate. With Cobb--Douglas production and isoelastic utility,
+equilibrium reduces to a resource equation that, under a curvature condition, is strictly
+convex in next period's capital, so there are at
+most two continuations from given capital and asset price. A sharp inequality on the gross return to capital
+rules out the second continuation for paths with nonnegative net investment; the initial price then again
+determines the path. When the inequality fails, two equilibria can share the initial capital stock and the
+initial asset price. We prove this for every such economy with over-accumulated capital and suitable
+vanishing dividends; the construction needs a large fall of capital in the first
+period. A numerical example with positive investment, proved with interval arithmetic, has two equilibria for
+every initial price in an interval, with bubbles of different size. The results are
+deterministic.
+\end{abstract}
+
+\noindent\textbf{Keywords:} overlapping generations; asset bubbles; dividend-paying asset; capital
+accumulation; multiple equilibria; equilibrium indeterminacy; saving and the interest rate.
+
+\noindent\textbf{JEL codes:} D51, E21, E44, G12.
+
+\section{Introduction}\label{sec:intro}
+
+In an overlapping-generations economy with capital, an asset that pays dividends can carry a bubble: its price
+can exceed the present value of its dividends. Tirole~(1985) studied this economy and stated, in his
+Proposition~1, how the long-run outcome depends on the interest rate without the asset and on the growth of
+dividends. Pham and Toda~(2026a) show that his Proposition~1(c) is not correct as stated and restore it under
+additional conditions. Pham and Toda~(2026b) then characterize the whole set of equilibria when capital is
+over-accumulated without the asset: either the equilibrium is unique and capital collapses, or it is unique and
+asymptotically bubbly, or there is a continuum of equilibria, indexed by the initial asset price, in which the
+lowest price is bubbleless and the highest is asymptotically bubbly. A key assumption of that analysis is that
+saving rises with the wage and with the interest rate (their Assumption~3). It implies that, given the
+inherited capital stock and the current asset price, the young choose a unique next capital stock, so that each
+equilibrium is determined by its initial price.
+
+Saving need not rise with the interest rate. With isoelastic utility in old age and relative risk aversion $g$
+above one, the income effect of a higher return dominates and saving falls. This paper asks what happens to
+the equilibrium set in Tirole's economy in that case, and in particular whether the initial asset price still
+pins down the equilibrium path.
+
+We use Cobb--Douglas production, isoelastic utility in both periods of life (curvature $\sigma$ when young,
+$g$ when old) and a deterministic dividend sequence. Equilibrium then reduces to a pair of equations,
+\[
+  H(k_{t+1},p_t)=W(k_t),\qquad p_{t+1}=\frac{R(k_{t+1})}{G}\,p_t-d_{t+1},
+\]
+where $W$ is the wage, $R$ the gross return to capital, $G$ the growth factor of the population and $H$ the
+total resources the young must give up to consume optimally when they hold the capital stock $k_{t+1}$ and
+the asset at price $p_t$ (Lemma~\ref{lem:reduction}). The results are the following.
+
+\begin{enumerate}
+\item When $g>1$ and $\sigma\le 1+\alpha(g-1)$, where $\alpha$ is the capital share, $H(\cdot,p)$ is
+  strictly convex and, for a positive asset price, tends to infinity at both ends (Lemma~\ref{lem:convex}).
+  The young can therefore have zero, one or two continuations from a given capital stock and asset price. The
+  asset is what bends the curve: without it, $H(\cdot,0)$ is increasing.
+\item A fold, at which two continuations merge, needs a high return to capital. If at a root $H_x\le 0$ and
+  net investment is nonnegative, then
+  $G\alpha(b/G)^{\alpha}\le (g-1)(1-\alpha)^2(R-b)^2/\{R(\sqrt g+\sqrt\sigma)^2\}$, with $b=1-\delta$ the
+  undepreciated fraction of capital (Theorem~\ref{thm:barrier}). The bound is sharp: for the other parameters
+  fixed, a productivity level attains it (Proposition~\ref{prop:sharp}). Hence a cap on the gross return to capital that violates the inequality
+  restores the property that each equilibrium with nonnegative net investment is determined by its initial
+  price (Corollary~\ref{cor:unique}).
+\item Two equilibria can start from the same capital stock and the same asset price. For every economy with
+  $g>1$, the convexity condition and capital over-accumulation without the asset, there are geometrically
+  vanishing dividends and an initial price such that the number of equilibria with that initial price is
+  zero, one or two as the initial capital stock is below, at or just above a threshold; in all of them the
+  asset carries a positive bubble at every date, its price vanishes and capital converges to the no-asset
+  steady state (Theorem~\ref{thm:general}). The construction places the fold at the no-asset steady state,
+  and this forces capital to fall by a large factor in the first period
+  (Proposition~\ref{prop:scale}).
+\item A numerical example with positive net investment at every date shows that the multiplicity does not
+  depend on such a fall. With $\alpha=0.12$, $\delta=0.4$, log utility when young and $g=2$, there are exactly
+  two equilibria for every initial price in $[0.5874,0.5877]$ at the same initial capital stock; the initial
+  bubble is between 7.6 and 11.2 percent of the price in one of them and between 0.9 and 5.3 percent in the
+  other (Theorem~\ref{thm:example}). The proof uses interval arithmetic for the first fourteen periods and the
+  analytic bounds of Lemma~\ref{lem:tail} after that. A computed description of all equilibria at this
+  capital stock (Table~\ref{tab:global}) shows a continuum of equilibrium prices with two branches; the
+  asymptotically bubbly equilibrium has the lowest price, and the bubbleless one lies inside the interval.
+  This ordering is the reverse of the one under monotone saving.
+\end{enumerate}
+
+\paragraph{Relation to earlier work.} The model is that of Diamond~(1965) and Tirole~(1985). The
+characterization of Pham and Toda~(2026b) assumes monotone saving; their paper notes that without it Tirole's
+model can have periodic equilibria and cites Jullien~(1988), who studies competitive cycles in a
+production economy of overlapping generations. Galor and Ryder~(1989) give conditions for existence, uniqueness
+and stability of steady states in the economy without an asset; multiple steady states there come from the
+shape of saving as a function of the wage. The mechanism here is different: without the asset the next
+capital stock is unique (Lemma~\ref{lem:noasset}), and the second continuation arises because the young must
+absorb the asset at its price while their saving falls with the return. The results also differ from
+indeterminacy in the sense of a continuum of equilibrium initial prices, which Pham and Toda~(2026b) establish
+under monotone saving and which is also present in our example: here two equilibria have the same initial
+price. Hirano and Toda~(2025) show that bubbles are necessary when dividends grow more slowly than the economy
+and the interest rate without the bubble would be lower still; in our constructions the dividends vanish
+geometrically and a bubbleless equilibrium is not excluded on those grounds (in the example it exists, by
+computation). Bosi et al.~(2018) study capital accumulation and bubbles of an asset with positive dividends
+in an economy with altruism, under conditions that give a unique continuation; Bosi, Le~Van and Pham~(2025) study the
+existence of bubbly equilibria in an exchange economy with a dividend-paying asset. A survey of the theory of
+rational bubbles in economies of this kind is Hirano and Toda~(2024).
+
+\paragraph{What is not done.} All results are deterministic. We do not give a global count of equilibria
+for uncertain dividends, and we do not study longer lives or other technologies. The example is constructed;
+its parameter values are chosen to make the mechanism visible, not to match data. The count of equilibria over
+all initial prices in the example (Table~\ref{tab:global}) is computed, not proved.
+
+The rest of the paper is organized as follows. Section~\ref{sec:model} sets out the model and reduces
+equilibrium to the two equations above. Section~\ref{sec:shape} studies the shape of $H$.
+Section~\ref{sec:barrier} gives the condition under which the initial price determines the path.
+Section~\ref{sec:tail} proves a lemma on the long run of paths near the no-asset steady state.
+Sections~\ref{sec:general} and~\ref{sec:example} give the two multiplicity results.
+Section~\ref{sec:limits} states the limits, and Section~\ref{sec:programs} describes the programs.
+
+\section{The economy}\label{sec:model}
+
+\paragraph{Households.} Time is discrete, $t=0,1,2,\dots$ A generation of $N_t$ young households is born at
+each date, and $N_{t+1}=GN_t$ with $G>0$. Each household lives two periods, supplies one unit of labor when
+young and consumes $c$ when young and $C$ when old. Its utility is
+\[
+  u_\sigma(c)+\beta\,u_g(C),\qquad u_\gamma(c)=\frac{c^{1-\gamma}-1}{1-\gamma}\ (\gamma\neq 1),\quad
+  u_1(c)=\log c,
+\]
+with $\beta>0$, $\sigma>0$ and $g>0$. The initial old own the capital stock and the asset at date~$0$.
+
+\paragraph{Production.} Output is $F(K,N)=AK^{\alpha}N^{1-\alpha}$ with $A>0$ and $0<\alpha<1$. Capital
+installed at date $t$ is used at $t+1$ and a fraction $b=1-\delta\in[0,1)$ of it remains after production.
+Capital and consumption are the same good. Let $k_t=K_t/N_t$ be capital per young household. Competitive
+factor markets pay the wage and the gross return
+\[
+  W(k)=A(1-\alpha)k^{\alpha},\qquad R(x)=b+A\alpha x^{\alpha-1}.
+\]
+$R$ is strictly decreasing, $R(x)\to\infty$ as $x\to0$ and $R(x)\to b$ as $x\to\infty$.
+
+\paragraph{The asset.} There is one unit of an asset that pays a dividend $D_t>0$ in goods at each date
+$t\ge1$. Its price (ex dividend) is $P_t$. We write $p_t=P_t/N_t$ and $d_t=D_t/N_t$ for the price and the
+dividend per young household.
+
+\paragraph{Choices.} A young household at date $t$ with wage $w_t$ buys capital $s$ and $\theta$ units of the
+asset, and consumes $c=w_t-s-P_t\theta$. When old it consumes $C=R(k_{t+1})s+(P_{t+1}+D_{t+1})\theta$. There
+are no other constraints on $s$ and $\theta$ apart from positive consumption. In equilibrium the young hold the
+whole capital stock, $N_ts=K_{t+1}=N_{t+1}k_{t+1}$, and the whole asset, $N_t\theta=1$. Thus, per young
+household,
+\begin{equation}\label{eq:budgets}
+  z_t=Gk_{t+1}+p_t,\qquad c_t=W(k_t)-z_t,\qquad C_{t+1}=G\big(R(k_{t+1})k_{t+1}+p_{t+1}+d_{t+1}\big).
+\end{equation}
+The goods market then clears by Walras' law: consumption of young and old plus new capital equals output, the
+undepreciated capital and the dividend.
+
+\begin{definition}
+Given $k_0>0$ and dividends $(d_t)_{t\ge1}$ with $d_t>0$, an \emph{equilibrium} is a sequence
+$(k_{t+1},p_t)_{t\ge0}$ with $k_{t+1}>0$ and $p_t\ge0$ such that, for every $t$, the consumptions in
+\eqref{eq:budgets} are positive and the choice $s=Gk_{t+1}$, $\theta=1/N_t$ maximizes the utility of the
+young at date $t$ at the prices $W(k_t)$, $R(k_{t+1})$, $P_t$ and $P_{t+1}+D_{t+1}$.
+\end{definition}
+
+The initial price $p_0$ is part of the equilibrium. Most statements below fix $k_0$ and $p_0$ and count the
+equilibria that have these initial values.
+
+\begin{lemma}[Reduction]\label{lem:reduction}
+Let $\kappa=\beta^{-1/\sigma}$, $a=(g-1)/\sigma$, $m=g/\sigma$, and for $x>0$, $p\ge0$ define
+\[
+  H(x,p)=z+\kappa R(x)^{a}z^{m},\qquad z=Gx+p .
+\]
+A sequence $(k_{t+1},p_t)_{t\ge0}$ with $k_{t+1}>0$ is an equilibrium if and only if, for all $t\ge0$,
+\begin{equation}\label{eq:system}
+  H(k_{t+1},p_t)=W(k_t),\qquad p_{t+1}=r(k_{t+1})p_t-d_{t+1}>0,\qquad r(x)=R(x)/G .
+\end{equation}
+In every equilibrium $p_t>0$, $C_{t+1}=R(k_{t+1})z_t$, $c_t=\kappa R(k_{t+1})^{a}z_t^{m}$, and
+$p_{t+1}<W(k_{t+1})$ for all $t$.
+\end{lemma}
+
+\begin{proof}
+The utility of a young household is concave in $(s,\theta)$ on the set where both consumptions are
+positive, and the constraints are linear. Hence a choice with positive consumptions is optimal if and only if
+the first-order conditions hold:
+\begin{equation}\label{eq:euler}
+  c^{-\sigma}=\beta R(k_{t+1})C^{-g},\qquad P_tc^{-\sigma}=\beta(P_{t+1}+D_{t+1})C^{-g}.
+\end{equation}
+Suppose $(k_{t+1},p_t)$ is an equilibrium. Dividing the two conditions gives
+$P_tR(k_{t+1})=P_{t+1}+D_{t+1}$. Since $D_{t+1}>0$ and $P_{t+1}\ge0$, $P_t>0$; dividing by $N_{t+1}=GN_t$ gives
+$p_{t+1}=r(k_{t+1})p_t-d_{t+1}$, and $p_{t+1}>0$ by the same argument at $t+1$. Substituting
+$p_{t+1}+d_{t+1}=R(k_{t+1})p_t/G$ into \eqref{eq:budgets} gives $C_{t+1}=R(k_{t+1})(Gk_{t+1}+p_t)=R(k_{t+1})z_t$.
+The first condition of \eqref{eq:euler} then gives
+$c_t=(\beta R)^{-1/\sigma}(Rz_t)^{g/\sigma}=\kappa R^{a}z_t^{m}$ with $R=R(k_{t+1})$, and the young budget
+$W(k_t)=z_t+c_t$ is $H(k_{t+1},p_t)=W(k_t)$. Conversely, if \eqref{eq:system} holds, define $c_t$ and
+$C_{t+1}$ by \eqref{eq:budgets}. Then $C_{t+1}=R(k_{t+1})z_t>0$, $c_t=W(k_t)-z_t=\kappa R^{a}z_t^{m}>0$, and
+both conditions in \eqref{eq:euler} hold, so the choice is optimal. Finally
+$c_{t+1}=W(k_{t+1})-Gk_{t+2}-p_{t+1}>0$ gives $p_{t+1}<W(k_{t+1})$.
+\end{proof}
+
+The function $H(x,p)$ is the wage that the young need in order to hold capital $x$ and the asset at price $p$
+and consume optimally. Equilibrium paths are therefore sequences of roots of $H(\cdot,p_t)=W(k_t)$, linked by
+the price equation. If $H(\cdot,p)$ is strictly increasing, the root is unique and $(k_0,p_0)$ determines the
+path. The saving of a young household with wage $w$ facing return $R$ solves $w=z+\kappa R^{a}z^{m}$; for
+$g>1$ (so $a>0$) it falls when $R$ rises. This is the case excluded by Assumption~3 of Pham and Toda~(2026b).
+
+\paragraph{Fundamental value and bubble.} In an equilibrium, iterating the price equation gives, for $n\ge1$,
+\[
+  p_t=\sum_{j=1}^{n}\frac{d_{t+j}}{\prod_{i=1}^{j}r(k_{t+i})}+\frac{p_{t+n}}{\prod_{i=1}^{n}r(k_{t+i})}.
+\]
+The sum increases with $n$ and is bounded by $p_t$, so it converges. Its limit $f_t$ is the
+\emph{fundamental value} of the asset per young household, and $\mathcal B_t=p_t-f_t\ge0$, the
+\emph{bubble}, is the limit of the last term. The bubble satisfies
+$\mathcal B_t=\mathcal B_{t+1}/r(k_{t+1})$, so it is either positive at every date or zero at
+every date. The \emph{bubble share} is $\mathcal B_0/p_0$. Because the price equation is the
+Euler equation of the households, $1/\prod_{i=1}^{j}r(k_{t+i})$ is the equilibrium price at $t$ of a unit of
+goods per young household at $t+j$, so $f_t$ is the present value of dividends at the households' own
+marginal rates of substitution.
+
+\section{The shape of the resource function}\label{sec:shape}
+
+Write $s=1-\alpha$ for the labor share and
+\[
+  h(x)=-\frac{xR'(x)}{R(x)}=\frac{s\,(R(x)-b)}{R(x)}\in(0,s],
+\]
+the elasticity of the return with respect to capital; $h<s$ when $b>0$ and $h=s$ when $b=0$.
+
+\begin{assumption}\label{ass:convex}
+$g>1$, and either $b>0$ and $\sigma\le1+\alpha(g-1)$, or $b=0$ and $\sigma<1+\alpha(g-1)$.
+\end{assumption}
+
+Log utility when young ($\sigma=1$) with $g>1$ satisfies the assumption. It implies $g>\sigma$, that is $m>1$,
+because $1+\alpha(g-1)<g$ when $g>1$.
+
+\begin{lemma}[Convexity]\label{lem:convex}
+Under Assumption~\ref{ass:convex}, for every $p\ge0$ the function $x\mapsto H(x,p)$ is strictly convex on
+$(0,\infty)$. For $p>0$ it tends to $+\infty$ as $x\to0$ and as $x\to\infty$; it therefore has a unique
+minimizer $x_f(p)$, and the equation $H(x,p)=w$ has no root, one root or two roots as $w$ is below, equal to or
+above $H(x_f(p),p)$.
+\end{lemma}
+
+\begin{proof}
+Let $J(x)=R(x)^{a}z^{m}$ with $z=Gx+p$, so that $H=z+\kappa J$ and $H_{xx}=\kappa J''$. Put
+$\vartheta=Gx/z\in(0,1]$. From $R'=-hR/x$ and $x^2R''=s(s+1)(R-b)=(s+1)hR$,
+\[
+  \frac{xJ'}{J}=m\vartheta-ah
+\]
+and
+\[
+  \frac{x^2J''}{J}=(m\vartheta-ah)^2+a\big((s+1)h-h^2\big)-m\vartheta^2
+  = ah\,[s+1+(a-1)h]-2am h\vartheta+m(m-1)\vartheta^2 .
+\]
+As a quadratic in $\vartheta$ with $m>1$, the right side is minimized at $\vartheta=ah/(m-1)$, so
+\[
+  \frac{x^2J''}{J}\ \ge\ ah\Big[s+1-h\Big(1+\frac{a}{m-1}\Big)\Big].
+\]
+Here $a/(m-1)=(g-1)/(g-\sigma)$, and $s(g-1)/(g-\sigma)\le1$ is equivalent to $\sigma\le1+\alpha(g-1)$. If
+$b>0$, then $h<s$ and the bracket exceeds $s+1-s-s(g-1)/(g-\sigma)\ge0$. If $b=0$, then $h=s$ and the bracket
+equals $1-s(g-1)/(g-\sigma)>0$. In both cases $J''>0$ because $a>0$ and $h>0$.
+
+Let $p>0$. As $x\to0$, $R(x)\to\infty$ while $z\to p>0$, so $J\to\infty$. As $x\to\infty$, $H\ge z\to\infty$.
+A strictly convex function with these limits has a unique minimizer, is strictly decreasing to its left and
+strictly increasing to its right, which gives the count of roots.
+\end{proof}
+
+\begin{lemma}[No asset]\label{lem:noasset}
+Under Assumption~\ref{ass:convex}, $x\mapsto H(x,0)$ is strictly increasing from $0$ to $\infty$, with
+$H_x(x,0)>0$ and elasticity at least one. Let $\chi(k)$ be the unique root of $H(\chi(k),0)=W(k)$. Then
+$|\log\chi(k)-\log\chi(k')|\le\alpha|\log k-\log k'|$, $\chi$ has a unique fixed point $k_a>0$, and
+$\chi(k)>k$ for $k<k_a$, $\chi(k)<k$ for $k>k_a$. Equivalently $H(k,0)<W(k)$ for $k<k_a$ and $H(k,0)>W(k)$
+for $k>k_a$.
+\end{lemma}
+
+\begin{proof}
+$H(x,0)=Gx+\kappa G^{m}R(x)^{a}x^{m}$. The second term has elasticity $m-ah\ge m-as=(1+\alpha(g-1))/\sigma\ge1$.
+Hence the elasticity of $H(\cdot,0)$, a weighted average of $1$ and $m-ah$, is at least one, and $H_x(x,0)>0$.
+Near zero $R(x)^{a}x^{m}\le Cx^{m-as}\to0$, so $H(x,0)\to0$; and $H(x,0)\ge Gx\to\infty$. Thus $\chi$ is well
+defined, and by the implicit function theorem $d\log\chi/d\log k=\alpha/\epsilon\le\alpha$, where $\epsilon\ge1$
+is the elasticity of $H(\cdot,0)$ at $\chi(k)$. The map $\log k\mapsto\log\chi(k)$ is a contraction of the real
+line, so it has a unique fixed point, and $\chi(k)-k$ has the sign of $k_a-k$. Since $H(\cdot,0)$ is
+increasing, $\chi(k)>k$ is equivalent to $W(k)>H(k,0)$.
+\end{proof}
+
+The steady state $k_a$ is that of the economy without the asset. We say that capital is
+\emph{over-accumulated without the asset} if $R(k_a)<G$, that is $r(k_a)<1$.
+
+\begin{remark}\label{rem:monotone}
+If $g\le1$, then $a\le0$ and $R(x)^{a}$ is nondecreasing in $x$, so $H(\cdot,p)$ is strictly increasing for
+every $p$ and \eqref{eq:system} has at most one continuation. The asset is essential for the non-monotone
+shape: $H(\cdot,0)$ is increasing (Lemma~\ref{lem:noasset}), while for $p>0$ the term $\kappa R^{a}z^{m}$
+diverges as $x\to0$ because $z\ge p$. When capital is scarce its return is high; with $g>1$ the young then want
+to consume more when young, and they must still buy the asset at its price, which needs a larger wage.
+\end{remark}
+
+\section{When the initial price determines the path}\label{sec:barrier}
+
+By Lemma~\ref{lem:convex}, two continuations at $(k,p)$ require a root at which $H(\cdot,p)$ is not
+increasing. The next theorem bounds the return to capital at such a root.
+
+\begin{theorem}\label{thm:barrier}
+Let $b\in(0,1)$, $g>1$, $\sigma>0$ and $m_0\in[0,1)$. Let $k>0$, $p\ge0$ and $x>0$ satisfy $H(x,p)=W(k)$ and
+$Gx\ge bk$ (nonnegative net investment). If $H_x(x,p)\le m_0G$, then
+\begin{equation}\label{eq:barrier}
+  G\alpha\Big(\frac bG\Big)^{\alpha}\ \le\
+  \frac{(g-1)(1-\alpha)^2\,(R-b)^2}{R\,\big(\sqrt g+\sqrt{(1-m_0)\sigma}\big)^2},\qquad R=R(x).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $z=Gx+p$, $c=\kappa R^{a}z^{m}$ (the consumption of the young), $\vartheta=Gx/z$ and $\varsigma=z/W(k)$,
+the saving rate, so that $c/z=(1-\varsigma)/\varsigma$. From $H_x=G+\kappa R^{a}z^{m}(aR'/R+mG/z)$,
+\[
+  \frac{H_x}{G}=1+\frac{c}{\sigma z}\Big[g-(g-1)\frac{h}{\vartheta}\Big]
+  =1+\frac{1-\varsigma}{\sigma\varsigma}\Big[g-(g-1)\frac{h}{\vartheta}\Big].
+\]
+If $H_x\le m_0G$, the bracket is negative (otherwise $H_x/G\ge1>m_0$), and rearranging gives
+\begin{equation}\label{eq:theta}
+  \vartheta\Big[g+(1-m_0)\sigma\frac{\varsigma}{1-\varsigma}\Big]\le(g-1)h .
+\end{equation}
+Next, $W(k)=z/\varsigma$ and $A=(R-b)x^{1-\alpha}/\alpha$ give the accounting identity
+\[
+  \vartheta=\frac{Gx}{\varsigma A(1-\alpha)k^{\alpha}}=\frac{G\alpha(x/k)^{\alpha}}{\varsigma(1-\alpha)(R-b)} .
+\]
+Substituting into \eqref{eq:theta} and using $h=(1-\alpha)(R-b)/R$,
+\[
+  G\alpha\Big(\frac xk\Big)^{\alpha}\le\frac{(g-1)(1-\alpha)^2(R-b)^2}{R}\cdot
+  \frac{\varsigma(1-\varsigma)}{g(1-\varsigma)+\lambda\varsigma},\qquad \lambda=(1-m_0)\sigma .
+\]
+For $\varsigma\in(0,1)$,
+$g(1-\varsigma)+\lambda\varsigma-(\sqrt g+\sqrt\lambda)^2\varsigma(1-\varsigma)
+=\big(\sqrt g(1-\varsigma)-\sqrt\lambda\,\varsigma\big)^2\ge0$, so the last factor is at most
+$(\sqrt g+\sqrt\lambda)^{-2}$. Finally $x/k\ge b/G$.
+\end{proof}
+
+The right side of \eqref{eq:barrier} is increasing in $R$ on $(b,\infty)$, since
+$d[(R-b)^2/R]/dR=(R-b)(R+b)/R^2>0$. Let $R^*$ be the value of $R$ at which \eqref{eq:barrier} with $m_0=0$
+holds with equality. A fold with nonnegative net investment requires $R\ge R^*$.
+
+\begin{corollary}\label{cor:unique}
+Let $b\in(0,1)$, $g>1$, and let $\bar R>b$ violate \eqref{eq:barrier} with $m_0=0$. For given $k>0$ and
+$p\ge0$, the equation $H(x,p)=W(k)$ has at most one root in the set
+$X(k)=\{x>0:\ Gx\ge bk,\ R(x)\le\bar R\}$. Consequently, for given $k_0$ and $p_0$ there is at most one
+equilibrium with $R(k_{t+1})\le\bar R$ and $Gk_{t+1}\ge bk_t$ at every date.
+\end{corollary}
+
+\begin{proof}
+Because $R$ is decreasing, $X(k)=[\max\{bk/G,R^{-1}(\bar R)\},\infty)$ is an interval. At every root in
+$X(k)$ we have $R(x)\le\bar R$ and so, by monotonicity of the right side of \eqref{eq:barrier} and
+Theorem~\ref{thm:barrier}, $H_x(x,p)>0$. Suppose $x_1<x_2$ are roots in $X(k)$. Since $H_x(x_1,p)>0$, $H>W(k)$
+just to the right of $x_1$, and since $H_x(x_2,p)>0$, $H<W(k)$ just to the left of $x_2$. Let
+$x_3=\inf\{x\in(x_1,x_2):H(x,p)<W(k)\}$. Then $x_1<x_3<x_2$, $H(x_3,p)=W(k)$, $H\ge W(k)$ on $(x_1,x_3)$, so
+$H_x(x_3,p)\le0$, contradicting $H_x>0$ at roots in $X(k)$. For the second statement, by
+Lemma~\ref{lem:reduction} an equilibrium is determined by $k_0$, $p_0$ and the roots chosen at each date, and
+at each date at most one root lies in $X(k_t)$.
+\end{proof}
+
+No convexity is used in Theorem~\ref{thm:barrier} and Corollary~\ref{cor:unique}. The corollary restores, for
+paths with returns below $\bar R$ and nonnegative net investment, the property that Pham and Toda~(2026b) obtain
+from monotone saving: the equilibrium is indexed by its initial price. It does not select the initial price;
+under the corollary there can still be a continuum of equilibria with different initial prices. When $b=0$
+the left side of \eqref{eq:barrier} is zero and the theorem gives no restriction.
+
+\begin{proposition}[Sharpness]\label{prop:sharp}
+Let $\alpha\in(0,1)$, $b\in(0,1)$, $G>0$, $\beta>0$, $g>1$ and $0<\sigma<g$, and let $R>b$ satisfy
+\eqref{eq:barrier} with $m_0=0$. Then there are $A>0$ and $k,x,p>0$ with $R(x)=R$, $H(x,p)=W(k)$,
+$H_x(x,p)=0$ and $Gx\ge bk$, with $Gx=bk$ if \eqref{eq:barrier} holds with equality.
+\end{proposition}
+
+\begin{proof}
+Let $\varsigma=\sqrt g/(\sqrt g+\sqrt\sigma)$, $h=(1-\alpha)(R-b)/R$ and
+$\vartheta=(g-1)h/\{g+\sigma\varsigma/(1-\varsigma)\}$; then $0<\vartheta<h<1$. Let
+$z=\{\beta[(1-\varsigma)/\varsigma]^{\sigma}R^{1-g}\}^{1/(g-\sigma)}$, which gives
+$\kappa R^{a}z^{m}=z(1-\varsigma)/\varsigma$. Put $x=\vartheta z/G$, $p=(1-\vartheta)z>0$,
+$A=(R-b)x^{1-\alpha}/\alpha$ (so $R(x)=R$) and choose $k$ with $W(k)=z/\varsigma$. Then
+$H(x,p)=z+z(1-\varsigma)/\varsigma=W(k)$ and $\varsigma$ is the saving rate. Equality holds in
+\eqref{eq:theta} with $m_0=0$, so $H_x(x,p)=0$ by the formula for $H_x/G$ in the proof of
+Theorem~\ref{thm:barrier}. The accounting identity gives
+$G\alpha(x/k)^{\alpha}=\vartheta\varsigma(1-\alpha)(R-b)$, and with the chosen $\varsigma$ and $\vartheta$ this
+equals the right side of \eqref{eq:barrier}. Hence $G\alpha(x/k)^{\alpha}\ge G\alpha(b/G)^{\alpha}$, that is
+$Gx\ge bk$, with equality when \eqref{eq:barrier} is an equality.
+\end{proof}
+
+If in addition Assumption~\ref{ass:convex} holds, $H_{xx}>0$ at the point of
+Proposition~\ref{prop:sharp}, so for wages slightly above $W(k)$ there are two roots near $x$. This is a fold
+for one period; whether both roots can be continued to equilibria is a separate question, answered in
+Sections~\ref{sec:general} and~\ref{sec:example}.
+
+A fold at or above the no-asset steady state needs a large fall of capital.
+
+\begin{proposition}\label{prop:scale}
+Let Assumption~\ref{ass:convex} hold. If $p>0$, $H(x,p)=W(k)$, $H_x(x,p)\le0$ and $x\ge k_a$, then
+\[
+  \frac kx>\Big[\frac{g}{(g-1)(1-\alpha)}\Big]^{1/\alpha}.
+\]
+\end{proposition}
+
+\begin{proof}
+From $H_x=G+\kappa R^{a}z^{m-1}(mG-ahz/x)\le0$ we get $ahz/x>mG$, so
+$z/(Gx)>m/(ah)\ge m/(as)=g/((g-1)(1-\alpha))$. Since $m>1$ and $z\ge Gx$,
+$H(x,p)=z+\kappa R^{a}z^{m}\ge (z/Gx)\,[Gx+\kappa R^{a}(Gx)^{m}]=(z/Gx)H(x,0)$, and $H(x,0)\ge W(x)$ for
+$x\ge k_a$ by Lemma~\ref{lem:noasset}. Hence $W(k)>[g/((g-1)(1-\alpha))]W(x)$, which is the claim.
+\end{proof}
+
+For $g=2$ and $\alpha=0.3$ the bound is $(2/0.7)^{1/0.3}\approx 33$; for $\alpha=0.12$ it exceeds $900$.
+
+\section{A lemma on the long run}\label{sec:tail}
+
+Once the price is small and capital is near $k_a$, the path is pinned down. The lemma below is used in both
+multiplicity results.
+
+\begin{lemma}\label{lem:tail}
+Let Assumption~\ref{ass:convex} hold. Let $0<\ell<L<U$ with $r(L)<1$, put $\rho=r(U)$ and $\bar r=r(L)$, let
+$0<q<\rho$, $\bar d>0$ and $\bar p>0$, and suppose
+\begin{enumerate}
+\item[(a)] $H(L,\bar p)<W(L)$ and $H(U,0)>W(U)$;
+\item[(b)] $H(x,p)<W(L)$ whenever $0<x\le\ell$ and $0<p\le G(W(x)+\bar d)/R(x)$;
+\item[(c)] $H_x(\ell,p)>0$ for all $p\in[0,\bar p]$.
+\end{enumerate}
+Let $T\ge0$ and suppose that $d_{t+1}=d_{T+1}q^{t-T}$ for $t\ge T$ with $d_{T+1}\le\bar d$. Put
+$S=d_{T+1}/(\rho-q)$. If $k_T\in[L,U]$ and $S<p_T\le\bar p$, then there is exactly one sequence
+$(k_{t+1},p_{t+1})_{t\ge T}$ that satisfies \eqref{eq:system} for all $t\ge T$ together with
+$p_{t+1}<W(k_{t+1})$. Along it, for all $t\ge T$,
+\begin{equation}\label{eq:tailbounds}
+  k_t\in[L,U],\qquad \rho^{t-T}(p_T-S)+Sq^{t-T}\ \le\ p_t\ \le\ \bar r^{\,t-T}p_T,\qquad
+  f_t\le Sq^{t-T}<p_t ,
+\end{equation}
+so the bubble is positive, $p_t\to0$, and $k_t\to k_a$; note that $k_a\in(L,U)$ by (a) and
+Lemma~\ref{lem:noasset}.
+\end{lemma}
+
+\begin{proof}
+\emph{Uniqueness of the root that can be continued.} Let $t\ge T$ with $k_t\in[L,U]$ and $0<p_t\le\bar p$, and
+let $x$ be a root of $H(\cdot,p_t)=W(k_t)$ with $p_{t+1}=r(x)p_t-d_{t+1}<W(x)$. Then
+$p_t<G(W(x)+d_{t+1})/R(x)\le G(W(x)+\bar d)/R(x)$. If $x\le\ell$, (b) gives $H(x,p_t)<W(L)\le W(k_t)$, a
+contradiction. So $x>\ell$. By Lemma~\ref{lem:convex}, $H_x(\cdot,p_t)$ is increasing, and by (c) it is positive
+on $[\ell,\infty)$; hence there is at most one root in $(\ell,\infty)$. A root exists in $(L,U)$:
+$H(L,p_t)\le H(L,\bar p)<W(L)\le W(k_t)$ and $H(U,p_t)\ge H(U,0)>W(U)\ge W(k_t)$, using that $H$ increases in
+$p$ and $W$ increases in $k$. So $k_{t+1}$ is the unique root in $(L,U)$.
+
+\emph{Prices.} Since $r$ is decreasing, $\rho\le r(k_{t+1})\le\bar r$. Hence $p_{t+1}\le\bar rp_t\le\bar p$
+and $p_{t+1}\ge\rho p_t-d_{t+1}$. If $p_t\ge\rho^{t-T}(p_T-S)+Sq^{t-T}$, then
+\[
+  p_{t+1}\ge\rho^{t+1-T}(p_T-S)+q^{t-T}(\rho S-d_{T+1})=\rho^{t+1-T}(p_T-S)+Sq^{t+1-T},
+\]
+because $\rho S-d_{T+1}=qS$. So the bounds in \eqref{eq:tailbounds} hold by induction, $p_t>0$, and the
+inductive step above applies at every date. The resulting sequence satisfies \eqref{eq:system}, and
+$p_{t+1}<W(k_{t+1})$ holds because $c_{t+1}=\kappa R^{a}z_{t+1}^{m}>0$ in the next step.
+
+\emph{Bubble.} With $r(k_{t+i})\ge\rho$,
+$f_t\le\sum_{j\ge1}d_{T+1}q^{t+j-1-T}\rho^{-j}=Sq^{t-T}<p_t$.
+
+\emph{Convergence of capital.} Let $\varphi(k,p)$ be the root in $(L,U)$ for $(k,p)\in[L,U]\times[0,\bar p]$.
+By (a) it exists for $p=0$ as well, $\varphi(k,0)=\chi(k)$, and $\varphi$ is continuous because
+$H_x>0$ there. It is uniformly continuous on the compact set, so
+$\omega(p)=\sup_k|\log\varphi(k,p)-\log\chi(k)|\to0$ as $p\to0$. With $e_t=|\log k_t-\log k_a|$ and
+Lemma~\ref{lem:noasset}, $e_{t+1}\le\omega(p_t)+\alpha e_t$. Since $p_t\to0$, $\limsup e_t\le\alpha\limsup e_t$,
+so $e_t\to0$.
+\end{proof}
+
+The condition $p_{t+1}<W(k_{t+1})$ is necessary for every equilibrium (Lemma~\ref{lem:reduction}). The lemma
+therefore says that, from such a state, there is exactly one equilibrium continuation.
+
+\section{Two equilibria at one initial price: a general result}\label{sec:general}
+
+\begin{theorem}\label{thm:general}
+Let Assumption~\ref{ass:convex} hold and let capital be over-accumulated without the asset,
+$R(k_a)<G$. Then there are $p_f>0$, $D>0$, $q\in(0,1)$, $k_0^*>0$ and $\varepsilon>0$ such that, with dividends
+$d_t=Dq^t$ per young household and initial price $p_0=p_f$:
+\begin{enumerate}
+\item[(i)] if $k_0<k_0^*$ there is no equilibrium; if $k_0=k_0^*$ there is exactly one;
+\item[(ii)] if $k_0^*<k_0<k_0^*+\varepsilon$ there are exactly two equilibria, and their capital stocks
+  $k_1$ differ;
+\item[(iii)] in each of these equilibria the bubble is positive at every date, $p_t\to0$ and $k_t\to k_a$;
+\item[(iv)] for each $k_0\in(k_0^*,k_0^*+\varepsilon)$ there is an open interval of initial prices containing
+  $p_f$ such that (ii) and (iii) hold for every initial price in it.
+\end{enumerate}
+Moreover $k_0^*/k_a>[g/((g-1)(1-\alpha))]^{1/\alpha}$.
+\end{theorem}
+
+\begin{proof}
+\emph{Choice of constants.} Since $r(k_a)<1$ and $r$ is continuous, choose $L<k_a<U$ with $r(L)<1$; put
+$\rho=r(U)$. By Lemma~\ref{lem:noasset}, $H(L,0)<W(L)$ and $H(U,0)>W(U)$.
+
+At $x=k_a$, $H_x(k_a,p)=G+\kappa R^{a}z^{m-1}(mG-a_xz)$ with $a_x=ah(k_a)/k_a>0$ and $z=Gk_a+p$. It is
+positive at $p=0$ (Lemma~\ref{lem:noasset}) and tends to $-\infty$ as $p\to\infty$, because the term
+$-\kappa R^{a}a_xz^{m}$ dominates. Let $p_f>0$ be a zero. By Lemma~\ref{lem:convex}, $k_a$ is the unique minimizer of $H(\cdot,p_f)$. Define $k_0^*$
+by $W(k_0^*)=H(k_a,p_f)$ and $\bar d=r(k_a)p_f$.
+
+Choose $\ell\in(0,L)$ with property (b) of Lemma~\ref{lem:tail}. This is possible because, for
+$0<p\le G(W(x)+\bar d)/R(x)$ and $x\le1$, $R(x)\ge A\alpha x^{-s}$ and $R(x)\le C_1x^{-s}$ give
+$z\le Gx+G(W(1)+\bar d)x^{s}/(A\alpha)\le C_2x^{s}$ and $\kappa R^{a}z^{m}\le C_3x^{-as+ms}=C_3x^{s/\sigma}$,
+so $H(x,p)\le C_4x^{s\min(1,1/\sigma)}\to0$ uniformly. Then choose $\bar p\in(0,2r(k_a)p_f)$ so small that
+$H(L,\bar p)<W(L)$ and $H_x(\ell,p)>0$ for $p\in[0,\bar p]$ (possible since $H(L,0)<W(L)$, $H_x(\ell,0)>0$ and
+$H$, $H_x$ are continuous). Put $d_1=r(k_a)p_f-\bar p/2\in(0,\bar d)$. Choose $q\in(0,\rho)$ so small that
+$qd_1/(\rho-q)<\bar p/4$, and put $D=d_1/q$. Then $d_t=d_1q^{t-1}\le\bar d$ for all $t\ge1$, and for $T=1$ the
+constant of Lemma~\ref{lem:tail} is $S=d_2/(\rho-q)=qd_1/(\rho-q)<\bar p/4$.
+
+\emph{(i) and (ii).} The minimum of $H(\cdot,p_f)$ is $W(k_0^*)$. If $k_0<k_0^*$ the first equation of
+\eqref{eq:system} has no root. If $k_0\ge k_0^*$ its roots are the endpoints of the sublevel set
+$\{x:H(x,p_f)\le W(k_0)\}$, an interval that shrinks to $\{k_a\}$ as $k_0\downarrow k_0^*$ by strict
+convexity. Choose $\varepsilon$ so that for $k_0\in[k_0^*,k_0^*+\varepsilon)$ both roots lie in $(L,U)$ and the
+prices $p_1=r(k_1)p_f-d_1$ lie in $(\bar p/4,\bar p)$; this is possible because at $k_1=k_a$ the price is
+$\bar p/2$. For each root, Lemma~\ref{lem:tail} with $T=1$ gives exactly one continuation. With
+Lemma~\ref{lem:convex} (at most two roots at date~0), this gives one equilibrium if $k_0=k_0^*$ and exactly two
+if $k_0\in(k_0^*,k_0^*+\varepsilon)$.
+
+\emph{(iii).} Lemma~\ref{lem:tail} gives positive bubbles at $t\ge1$, $p_t\to0$ and $k_t\to k_a$; the bubble at
+date~0 is $\mathcal B_1/r(k_1)>0$.
+
+\emph{(iv).} The roots of $H(\cdot,p)=W(k_0)$ depend continuously on $(k_0,p)$ on the set where they exist:
+away from the minimizer $x_f(p)$ each root is a continuously differentiable function because $H_x\neq0$ there, and
+near $(k_0^*,p_f)$ both roots lie in any given neighborhood of $k_a$, because $H(\cdot,p_f)-W(k_0^*)$ is bounded
+away from zero outside that neighborhood (on a compact range of $x$) and $H$ is continuous. Both roots equal $k_a$
+at $(k_0^*,p_f)$. So there is a neighborhood $\mathcal N$ of $(k_0^*,p_f)$ on which both roots
+lie in $(L,U)$ and $r(k_1)p-d_1\in(\bar p/4,\bar p)$; reduce $\varepsilon$ so that $(k_0,p_f)\in\mathcal N$ for
+$k_0<k_0^*+\varepsilon$. For fixed such $k_0$, $W(k_0)>\min_xH(x,p_f)$, and by continuity
+$W(k_0)>\min_xH(x,p)$ for $p$ near $p_f$; the argument of (ii) applies.
+
+The last statement follows from Proposition~\ref{prop:scale} with $x=k_a$, $p=p_f$, $k=k_0^*$.
+\end{proof}
+
+The theorem is an existence result for every economy in its class: the multiplicity is not a matter of
+special parameter values, but it requires the dividend, the initial price and the initial capital stock to
+be chosen. The last statement shows its cost: when the fold is placed at the no-asset steady state, capital
+must fall by a large factor in the first period (net investment is very negative when $b>0$). In a
+full-depreciation economy with $\alpha=0.3$, $G=1.02$, $A=1$, $\beta=0.99$, $\sigma=1$ and $g=2$, the
+construction gives $k_a\approx0.430$, $p_f\approx1.43$ and $k_0^*\approx 274$, so $k_0^*/k_a\approx637$; both
+paths then converge to $k_a$ with vanishing prices and initial bubble shares near $6.5$ and $6.3$ percent
+(computed; program \texttt{illustrate\_theorem2.py}). The example of the next section avoids the large fall.
+
+\section{A numerical example with positive investment}\label{sec:example}
+
+Take
+\[
+  \alpha=0.12,\quad \delta=0.4\ (b=0.6),\quad G=1.02,\quad A=3.5,\quad \beta=0.99,\quad \sigma=1,\quad g=2,
+\]
+dividends $d_t=3.08\cdot0.3^{t}$ per young household and initial capital $k_0=0.078$. Then
+$H(x,p)=Gx+p+R(x)(Gx+p)^2/\beta$ and Assumption~\ref{ass:convex} holds. The return equals $G$ at $k=1$,
+which is the capital stock of the steady state with a bubble (with price $p\approx0.2905$). The no-asset
+steady state is $k_a\approx1.3666$, with $r(k_a)\approx0.901<1$: capital is over-accumulated without the
+asset. The economy starts with little capital and a high return.
+
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.8\textwidth,height=0.45\textwidth,xmin=0.05,xmax=0.6,ymin=2.0,ymax=3.4,xtick={0.1,0.2,0.3,0.4,0.5,0.6},
+  xlabel={next capital stock $x$},ylabel={$H(x,p)$},legend pos=north east,legend cell align=left,
+  tick label style={font=\small},label style={font=\small},legend style={font=\small}]
+\addplot[domain=0.05:0.6,samples=200,thick] {1.02*x+0.55+(0.6+0.42*x^(-0.88))*(1.02*x+0.55)^2/0.99};
+\addlegendentry{$p=0.55$}
+\addplot[domain=0.05:0.6,samples=200,thick,dashed] {1.02*x+0.5875+(0.6+0.42*x^(-0.88))*(1.02*x+0.5875)^2/0.99};
+\addlegendentry{$p=0.5875$}
+\addplot[domain=0.05:0.6,samples=200,thick,dotted] {1.02*x+0.62+(0.6+0.42*x^(-0.88))*(1.02*x+0.62)^2/0.99};
+\addlegendentry{$p=0.62$}
+\addplot[domain=0.05:0.6,samples=2,red] {3.5*0.88*0.078^0.12};
+\addlegendentry{$W(k_0)$, $k_0=0.078$}
+\end{axis}
+\end{tikzpicture}
+\caption{The resource function of the example, $H(x,p)=Gx+p+R(x)(Gx+p)^2/\beta$, for three asset prices,
+and the wage $W(k_0)$. With a positive price the curve is convex and rises steeply at low $x$, because the
+return $R(x)$ is high there and the young must still buy the asset. Without the asset ($p=0$) the curve is
+increasing and lies below $1.1$ on this range, outside the figure. The wage line cuts the curve twice at
+$p=0.55$ and at $p=0.5875$ (close to the fold price $0.5877$), and does not cut it at $p=0.62$.}
+\label{fig:H}
+\end{figure}
+
+\begin{theorem}\label{thm:example}
+In this economy, for every initial price $p_0\in[0.5874,0.5877]$ there are exactly two equilibria with initial
+capital $k_0=0.078$ and initial price $p_0$. In one of them $k_1\in[0.18900,0.19639]$ and in the other
+$k_1\in[0.20364,0.21137]$. In both:
+\begin{enumerate}
+\item[(i)] net investment $Gk_{t+1}-bk_t$ is positive at every date;
+\item[(ii)] the bubble is positive at every date, $p_t\to0$, and $k_t\to k_a$, with
+  $k_t\in[1.2,1.5]$ from date $14$ on;
+\item[(iii)] the initial bubble share $\mathcal B_0/p_0$ lies in $[0.0762,0.1113]$ in the equilibrium
+  with the smaller $k_1$ and in $[0.0093,0.0522]$ in the other.
+\end{enumerate}
+The gross return to capital at date $1$ lies in $[2.359,2.420]$ and $[2.249,2.304]$ respectively.
+\end{theorem}
+
+\begin{proof}
+The proof is computer assisted. All inequalities below are checked with outward-rounded interval arithmetic at
+40 significant digits (program \texttt{certify\_example.py}), on 300 subintervals of $[0.5874,0.5877]$ of
+width $10^{-6}$. On each subinterval $P_0$ the program does the following.
+
+\emph{Date~0.} It finds points $y_1<y_2<x_1<x_2$ with $H(y_1,p)>W(k_0)$, $H(y_2,p)<W(k_0)$,
+$H(x_1,p)<W(k_0)$ and $H(x_2,p)>W(k_0)$ for all $p\in P_0$ (using that $H$ increases in $p$, it suffices to
+check the endpoints). By Lemma~\ref{lem:convex} the two roots lie in $[y_1,y_2]$ and $[x_1,x_2]$; these are
+the stated intervals for $k_1$ after taking the union over subintervals. Every equilibrium has one of these
+two values of $k_1$.
+
+\emph{Dates $t=1,\dots,T-1$.} Given intervals $K_t\ni k_t$ and $P_t\ni p_t$ (with $P_t>0$), the program finds a
+cutoff $c_t$ with
+\[
+  H(c_t,\max P_t)<W(\min K_t)\quad\text{and}\quad r(c_t)\min P_t-d_{t+1}>W(c_t).
+\]
+The first inequality places $c_t$ strictly between the two roots of $H(\cdot,p_t)=W(k_t)$ for every
+$(k_t,p_t)\in K_t\times P_t$. For a root $x$ below $c_t$, since $r$ is decreasing and $W$ increasing,
+$p_{t+1}=r(x)p_t-d_{t+1}>W(c_t)\ge W(x)$, which no equilibrium allows (Lemma~\ref{lem:reduction}). So only the
+larger root can be continued. The program encloses it in an interval $K_{t+1}$ by sign checks as at date~0,
+and sets $P_{t+1}=r(K_{t+1})P_t-d_{t+1}$ in interval arithmetic. It checks $\min P_{t+1}>0$ and
+$G\min K_{t+1}>b\max K_t$.
+
+\emph{Tail.} At the first date $T$ at which $K_T\subset(1.2,1.5)$, $P_T\subset(S,0.12]$ with
+$S=d_{T+1}/(\rho-0.3)$ and $\rho=r(1.5)$, the program checks the hypotheses of Lemma~\ref{lem:tail} with
+$L=1.2$, $U=1.5$, $\bar p=0.12$, $\ell=0.05$ and $\bar d=d_{T+1}$: $r(L)<1$ and $\rho>q$; (a) directly; (c) at
+$p=0$ and $p=\bar p$, which suffices because $H_x(\ell,p)=G+[R'(\ell)z^2+2GR(\ell)z]/\beta$ is concave in
+$z=G\ell+p$; and (b) through the single inequality $H(\ell,y(\ell))<W(L)$ with $y(x)=G(W(x)+\bar d)/R(x)$,
+which suffices because $H(x,p)\le H(x,y(x))$ for $p\le y(x)$ and
+\[
+  H(x,y(x))=Gx+y(x)+\big(Gx\sqrt{R(x)}+y(x)\sqrt{R(x)}\big)^2/\beta
+\]
+is increasing in $x$: $y$ is increasing, $x\sqrt{R(x)}=\sqrt{bx^2+A\alpha x^{1+\alpha}}$ is increasing, and
+$y\sqrt R=G(W+\bar d)/\sqrt R$ is increasing. Positive net investment in the tail follows from
+$GL>bU$. The entry date is at most $14$ for all subintervals and both equilibria.
+
+\emph{Bubble share.} In the tail $f_T\le S$, so $\mathcal B_T\in[p_T-S,p_T]$ and
+$\mathcal B_0=\mathcal B_T/\prod_{t=1}^{T}r(k_t)$; the program encloses this quotient divided by
+$p_0$. All checks pass on all 300 subintervals.
+\end{proof}
+
+The two equilibria differ at date~1: the one with the smaller capital stock has a higher return, a higher
+asset price at date~1 and a larger bubble. The fold uses no fall of capital: $k_1$ is more than twice $k_0$.
+It does use a high return, as Theorem~\ref{thm:barrier} requires: for these parameters a fold with
+nonnegative net investment needs $R\ge R^*\approx1.872$, and the date-1 returns are about $2.25$ to $2.42$.
+
+Figure~\ref{fig:H} shows the resource function at date~0 and Figure~\ref{fig:paths} the two equilibria for
+$p_0=0.5875$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=left,width=0.48\textwidth,height=0.4\textwidth,xmin=0,xmax=30,ymin=0,ymax=1.45,
+  xlabel={date $t$},ylabel={capital $k_t$},tick label style={font=\small},label style={font=\small},
+  legend style={font=\small},legend pos=south east,legend cell align=left]
+\addplot[thick] coordinates {(0,0.0780) (1,0.1908) (2,0.5955) (3,0.9362) (4,1.0773) (5,1.1289) (6,1.1518) (7,1.1662) (8,1.1779) (9,1.1889) (10,1.1995) (11,1.2098) (12,1.2199) (13,1.2297) (14,1.2392) (15,1.2483) (16,1.2571) (17,1.2653) (18,1.2732) (19,1.2806) (20,1.2876) (21,1.2941) (22,1.3002) (23,1.3059) (24,1.3111) (25,1.3160) (26,1.3205) (27,1.3246) (28,1.3284) (29,1.3319) (30,1.3351)};
+\addlegendentry{smaller $k_1$}
+\addplot[thick,dashed] coordinates {(0,0.0780) (1,0.2095) (2,0.7153) (3,1.1182) (4,1.2699) (5,1.3183) (6,1.3345) (7,1.3410) (8,1.3444) (9,1.3468) (10,1.3488) (11,1.3505) (12,1.3521) (13,1.3535) (14,1.3547) (15,1.3559) (16,1.3569) (17,1.3578) (18,1.3587) (19,1.3595) (20,1.3601) (21,1.3608) (22,1.3613) (23,1.3618) (24,1.3623) (25,1.3627) (26,1.3631) (27,1.3634) (28,1.3637) (29,1.3640) (30,1.3643)};
+\addlegendentry{larger $k_1$}
+\end{axis}
+\begin{axis}[at={(left.east)},anchor=west,xshift=1.4cm,width=0.48\textwidth,height=0.4\textwidth,xmin=0,xmax=30,ymin=0,ymax=0.62,
+  xlabel={date $t$},ylabel={asset price $p_t$},tick label style={font=\small},label style={font=\small}]
+\addplot[thick] coordinates {(0,0.5875) (1,0.4611) (2,0.2936) (3,0.2177) (4,0.1871) (5,0.1718) (6,0.1613) (7,0.1522) (8,0.1436) (9,0.1352) (10,0.1269) (11,0.1189) (12,0.1110) (13,0.1034) (14,0.0961) (15,0.0891) (16,0.0824) (17,0.0760) (18,0.0700) (19,0.0644) (20,0.0591) (21,0.0542) (22,0.0496) (23,0.0453) (24,0.0413) (25,0.0377) (26,0.0343) (27,0.0312) (28,0.0284) (29,0.0258) (30,0.0234)};
+\addplot[thick,dashed] coordinates {(0,0.5875) (1,0.3788) (2,0.1551) (3,0.0660) (4,0.0359) (5,0.0252) (6,0.0206) (7,0.0180) (8,0.0161) (9,0.0145) (10,0.0131) (11,0.0119) (12,0.0107) (13,0.0097) (14,0.0088) (15,0.0079) (16,0.0071) (17,0.0065) (18,0.0058) (19,0.0053) (20,0.0047) (21,0.0043) (22,0.0039) (23,0.0035) (24,0.0031) (25,0.0028) (26,0.0026) (27,0.0023) (28,0.0021) (29,0.0019) (30,0.0017)};
+\end{axis}
+\end{tikzpicture}
+\caption{The two equilibria of Theorem~\ref{thm:example} with initial price $p_0=0.5875$ and initial capital
+$k_0=0.078$, dates $0$ to $30$ (computed in floating point; the proof encloses them in intervals). Both
+converge to the no-asset steady state $k_a\approx1.3666$ and both prices vanish; the equilibrium with the
+smaller $k_1$ keeps a higher asset price for many periods.}
+\label{fig:paths}
+\end{figure}
+
+\paragraph{All equilibria at $k_0=0.078$ (computed).} Theorem~\ref{thm:example} concerns one interval of
+initial prices. Table~\ref{tab:global} describes, by floating-point computation (program
+\texttt{describe\_example.py}), every equilibrium at $k_0=0.078$ with these dividends. For each initial price
+we follow the smaller and the larger date-1 root and, at later dates, the only root that admits a feasible
+next date. The fold price $p_f\approx0.587735$ is the largest price at which date~0 has a root. The branch with
+the smaller $k_1$ is feasible for $p_0\in[P_L,p_f]$ with $P_L\approx0.586899$; at $P_L$ it converges to the
+steady state with a bubble, and above $P_L$ it converges to $k_a$ with a vanishing price. The branch with the
+larger $k_1$ is feasible for $p_0\in[P_C,p_f]$ with $P_C\approx0.587255$; at $P_C$ its bubble is zero, so the
+asset is priced at its fundamental value, and below $P_C$ its price turns negative within five periods. Thus
+there is a continuum of equilibrium prices, as in the indeterminacy case of Pham and Toda~(2026b), but with two
+equilibria at each price in $(P_C,p_f)$. The asymptotically bubbly equilibrium has the lowest price and the
+bubbleless equilibrium lies inside the interval, whereas under monotone saving the bubbleless equilibrium has
+the lowest price and the asymptotically bubbly one the highest (Pham and Toda, 2026b, Theorem~2). These statements
+about the whole interval are computed, not proved; Theorem~\ref{thm:example} proves the part on
+$[0.5874,0.5877]$.
+
+\begin{table}[t]
+\centering
+\caption{Equilibria at $k_0=0.078$ by initial price (computed). ``Smaller $k_1$'' and ``larger $k_1$'' refer
+to the two date-1 roots. Entries give the initial bubble share of the equilibrium, or ``none'' when the
+branch is not an equilibrium. The end of the lower branch ($P_L$) is found with a horizon of 120 periods.}
+\label{tab:global}
+\begin{tabular}{lccl}
+\toprule
+initial price $p_0$ & smaller $k_1$ & larger $k_1$ & remark\\
+\midrule
+$0.5869$ ($\approx P_L$) & 0.142 & none & near the path to the bubbly steady state\\
+$0.5870$ & 0.137 & none & larger: price negative at date 4\\
+$0.5872$ & 0.125 & none & larger: price negative at date 5\\
+$0.587255$ ($\approx P_C$) & 0.121 & 0.000 & larger: fundamental\\
+$0.5874$ & 0.111 & 0.010 & \\
+$0.5875$ & 0.103 & 0.018 & \\
+$0.5876$ & 0.092 & 0.028 & \\
+$0.5877$ & 0.076 & 0.044 & \\
+$0.587735$ ($\approx p_f$) & 0.060 & 0.060 & the two roots merge\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The certificate for one subinterval.} To show what the proof of Theorem~\ref{thm:example} checks, Table~\ref{tab:cert} lists the enclosures for the
+first subinterval, $p_0\in[0.5874,0.587401]$, in the equilibrium with the larger $k_1$. The intervals are
+rounded outward to the digits shown; the program keeps 40 significant digits. At dates $1$, $2$ and $3$ the
+cutoff $c_t$ satisfies $H(c_t,\max P_t)<W(\min K_t)$ and $r(c_t)\min P_t-d_{t+1}>W(c_t)$, which excludes the
+smaller root. At date $4$ the box lies in $[1.2,1.5]\times(S,0.12]$ with $S=d_5/(r(1.5)-0.3)\approx0.0130$, and
+Lemma~\ref{lem:tail} applies with $r(1.5)\approx0.8764$ and $r(1.2)\approx0.9390$. The initial bubble share
+in this subinterval lies in $[0.0093,0.0195]$. For the equilibrium with the smaller $k_1$ on the same
+subinterval the tail is entered at date $14$, and the initial bubble share lies in $[0.1108,0.1113]$.
+
+\begin{table}[t]
+\centering
+\caption{Interval enclosures for $p_0\in[0.5874,0.587401]$, equilibrium with the larger $k_1$.}
+\label{tab:cert}
+\begin{tabular}{cccc}
+\toprule
+date $t$ & $k_t$ & $p_t$ & cutoff $c_t$\\
+\midrule
+1 & $[0.211345,\ 0.211363]$ & $[0.371169,\ 0.371240]$ & $0.04744$\\
+2 & $[0.726012,\ 0.726112]$ & $[0.143687,\ 0.143792]$ & $0.01889$\\
+3 & $[1.132762,\ 1.132897]$ & $[0.054374,\ 0.054480]$ & $0.007183$\\
+4 & $[1.284259,\ 1.284390]$ & $[0.025000,\ 0.025099]$ & (tail)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Where the fold occurs.} With
+$z=Gx+p$, $c=\kappa R(x)^{a}z^{m}$ and $h=-xR'/R$,
+\[
+  H_x(x,p)=G+c\Big(\frac{mG}{z}-\frac{ah}{x}\Big),\qquad
+  H_p(x,p)=1+\frac{mc}{z}>0 .
+\]
+Thus $H$ is increasing in the asset price, and $H_x\ge G>0$ wherever $mGx\ge ahz$, that is wherever
+$\vartheta=Gx/z\ge(g-1)h/g$. Since $h<1-\alpha$ when $b>0$, the curve is increasing wherever capital accounts
+for at least the fraction $(g-1)(1-\alpha)/g$ of saving; a fold needs a smaller fraction. In the example
+($g=2$, $\alpha=0.12$) this fraction is $0.44$. At the fold price $p_f\approx0.5877$, where the minimizer of $H(\cdot,p_f)$ is
+$x\approx0.2$, capital is about $26$ percent of saving ($Gx=0.204$ against $z\approx0.792$), and the high return
+gives $h\approx0.65$, so that $(g-1)h/g\approx0.33$ exceeds the capital fraction.
+For the log--CRRA2 case used in the
+example, $\kappa=1/\beta$, $a=1$, $m=2$ and $H_x=G+[R'(x)z^2+2GR(x)z]/\beta$, which is a concave quadratic in
+$z$; this is the form used in the tail checks.
+
+\section{Discussion and limits}\label{sec:limits}
+
+\paragraph{What the results say.} With saving that falls in the interest rate, Tirole's economy with a
+dividend-paying asset can have two equilibria with the same initial capital stock and the same initial asset
+price. The initial price, which in the analysis of Pham and Toda~(2026b) indexes the equilibria, then no longer
+does so. The second continuation is created by the asset and needs a high return to capital, by the sharp
+bound of Theorem~\ref{thm:barrier}; when returns stay below that bound at every date and net investment is
+nonnegative, each equilibrium is again determined by its initial price (Corollary~\ref{cor:unique}).
+
+\paragraph{Limits.}
+\begin{enumerate}
+\item Preferences and technology are isoelastic and Cobb--Douglas. Theorem~\ref{thm:barrier} and
+  Corollary~\ref{cor:unique} use these forms; Lemma~\ref{lem:convex} needs $\sigma\le1+\alpha(g-1)$.
+\item Corollary~\ref{cor:unique} gives at most one equilibrium per initial price only among paths whose
+  return stays below $\bar R$ and whose net investment is nonnegative at every date. It does not determine the
+  initial price, and it gives no restriction with full depreciation.
+\item Theorem~\ref{thm:general} requires chosen dividends, initial price and initial capital, and its
+  construction needs a large fall of capital in the first period (Proposition~\ref{prop:scale}).
+\item Theorem~\ref{thm:example} is one constructed example, proved for initial prices in
+  $[0.5874,0.5877]$ only. Its parameter values (a capital share of $0.12$, dividends that fall by 70 percent
+  per period, a return above $2$ at date~1) are not a calibration, and the model period has no stated length.
+  The description of all equilibria at $k_0=0.078$ in Table~\ref{tab:global}, including the existence of a
+  bubbleless equilibrium and of a path to the bubbly steady state, is computed, not proved.
+\item All results are deterministic. We do not study uncertain dividends, longer lives, or sunspot
+  equilibria. Whether two equilibria with one initial price survive dividend risk is not settled here.
+\item We do not rank the two equilibria by welfare and we do not propose a selection between them.
+\end{enumerate}
+
+\section{Programs}\label{sec:programs}
+
+The programs are in Python (version 3.11) with the package \texttt{mpmath}. \texttt{certify\_example.py}
+proves Theorem~\ref{thm:example} with interval arithmetic as described in its proof (a few minutes).
+\texttt{check\_analytic.py} tests Lemma~\ref{lem:convex}, Theorem~\ref{thm:barrier},
+Proposition~\ref{prop:sharp} and Proposition~\ref{prop:scale} on random parameter draws in 50-digit arithmetic
+(about two and a half minutes); these are tests, not proofs. \texttt{describe\_example.py} computes
+Table~\ref{tab:global} in floating point, and \texttt{illustrate\_theorem2.py} computes the illustration after
+Theorem~\ref{thm:general}. Each program writes its output to the folder \texttt{results}.
+
+\section{How this work was carried out}\label{sec:ai}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Astra~6.3 (OpenAI) and Claude Fable~5.2 (Anthropic), under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to a second AI system, Claude Fable 5.2, which checked the arguments separately and corrected them where needed. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} \emph{Proved in the text:} Lemmas~\ref{lem:reduction}--\ref{lem:tail},
+Theorems~\ref{thm:barrier} and~\ref{thm:general}, Corollary~\ref{cor:unique} and
+Propositions~\ref{prop:sharp} and~\ref{prop:scale}. \emph{Proved with computer assistance (interval
+arithmetic):} Theorem~\ref{thm:example}. \emph{Tested numerically on random draws:} Lemma~\ref{lem:convex},
+Theorem~\ref{thm:barrier}, Propositions~\ref{prop:sharp} and~\ref{prop:scale}. \emph{Computed:} the
+illustration after Theorem~\ref{thm:general}, the value $R^*\approx1.872$, the steady states of the example and
+Table~\ref{tab:global}. \emph{Taken from the literature:} the characterization under monotone saving
+(Pham and Toda, 2026b) and the correction of Tirole's Proposition~1(c) (Pham and Toda, 2026a).
+
+\textbf{Limits:} They are listed in Section~\ref{sec:limits}. In short: deterministic dividends, isoelastic
+utility and Cobb--Douglas production; one constructed example, proved on one interval of initial prices; the
+global description of that example is computed.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs and their saved outputs are at
+\url{https://github.com/tatashbar/two-equilibria-dividend-asset-olg}. Section~\ref{sec:programs} describes
+them, and the file \texttt{code/README.md} gives the command and the run time of each.\par}
+
+
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\small
+
+\bibitem{bosi_et_al} Bosi, S., Ha-Huy, T., Le, C. V., Pham, C.-T., and Pham, N.-S. (2018).
+Financial bubbles and capital accumulation in altruistic economies. \emph{Journal of Mathematical Economics}
+75, 125--139. \url{https://doi.org/10.1016/j.jmateco.2018.01.003}
+
+\bibitem{blp} Bosi, S., Le Van, C., and Pham, N.-S. (2025). To bubble or not to
+bubble: asset price dynamics and optimality in OLG economies. arXiv:2508.03230.
+\url{https://arxiv.org/abs/2508.03230}
+
+\bibitem{diamond} Diamond, P. A. (1965). National debt in a neoclassical growth model.
+\emph{American Economic Review} 55(5), 1126--1150.
+\url{https://www.jstor.org/stable/1809231}
+
+\bibitem{galor_ryder} Galor, O., and Ryder, H. E. (1989). Existence, uniqueness, and
+stability of equilibrium in an overlapping-generations model with productive capital. \emph{Journal of
+Economic Theory} 49(2), 360--375. \url{https://doi.org/10.1016/0022-0531(89)90088-4}
+
+\bibitem{hirano_toda_jme} Hirano, T., and Toda, A. A. (2024). Bubble economics.
+\emph{Journal of Mathematical Economics} 111, 102944. \url{https://doi.org/10.1016/j.jmateco.2024.102944}
+
+\bibitem{hirano_toda_jpe} Hirano, T., and Toda, A. A. (2025). Bubble necessity theorem.
+\emph{Journal of Political Economy} 133(1), 111--145. \url{https://doi.org/10.1086/732528}
+
+\bibitem{jullien} Jullien, B. (1988). Competitive business cycles in an overlapping generations
+economy with productive investment. \emph{Journal of Economic Theory} 46(1), 45--65.
+\url{https://doi.org/10.1016/0022-0531(88)90149-4}
+
+\bibitem{pt_comment} Pham, N.-S., and Toda, A. A. (2026a). Comment on ``Asset bubbles
+and overlapping generations'' by Jean Tirole. \emph{Econometrica} 94(3), 1027--1044.
+\url{https://doi.org/10.3982/ECTA24365}
+
+\bibitem{pt_global} Pham, N.-S., and Toda, A. A. (2026b). Global characterization of
+equilibria in Tirole's (1985) model with a dividend-paying asset. arXiv:2501.16560, version 3.
+\url{https://arxiv.org/abs/2501.16560}
+
+\bibitem{tirole} Tirole, J. (1985). Asset bubbles and overlapping generations.
+\emph{Econometrica} 53(6), 1499--1528. \url{https://doi.org/10.2307/1913232}
+
+\end{thebibliography}
+
+\end{document}

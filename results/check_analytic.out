@@ -1,0 +1,5 @@
+Lemma 2: min of x^2 H_xx / H over 2000 draws inside the condition = 1.73563e-16 (must be > 0)
+         draws outside the condition with a nonconvex point found: 703
+Theorem 1: eligible roots tested 2485 ; with H_x <= mG: 482 ; violations of the inequality: 0
+Theorem 1 sharpness: max |H_x|/G at constructed folds = 2.4679e-35 ; investment sign agrees with the inequality in 400 of 400
+Proposition 2: folds found at x >= k_a 2012 ; violations 0

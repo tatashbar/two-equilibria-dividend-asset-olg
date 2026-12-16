@@ -1,0 +1,73 @@
+# Two Equilibria at One Asset Price in an Overlapping-Generations Economy with Capital and a Dividend-Paying Asset
+
+Tohid Atashbar. Version 1.0, 16 December 2026. Not yet peer reviewed.
+
+## What this is
+
+A paper (`paper/two_equilibria_dividend_asset.pdf`, with its LaTeX source), the programs behind its
+computer-assisted proof, tests and computed tables (`code/`), and their saved outputs (`results/`).
+
+## Summary
+
+In Tirole's (1985) overlapping-generations economy with capital and a dividend-paying asset, the
+characterization by Pham and Toda assumes that saving rises with the interest rate; each equilibrium is then
+determined by its initial asset price. The paper studies the case in which the old are more risk averse than
+with log utility (relative risk aversion g > 1), so that saving falls with the interest rate. Production is
+Cobb-Douglas, utility is isoelastic, dividends are deterministic.
+
+- **Reduction and shape.** Equilibrium reduces to H(k_{t+1}, p_t) = W(k_t) and p_{t+1} = r(k_{t+1}) p_t -
+  d_{t+1}. When the curvature of utility in youth satisfies sigma <= 1 + alpha (g - 1), H is strictly convex in
+  next period's capital, so there are at most two continuations from given capital and asset price.
+- **When the price pins down the path.** A sharp inequality on the gross return to capital rules out a fold at
+  any root with nonnegative net investment. A cap on the return that violates it at every date gives at most
+  one equilibrium per initial price among such paths.
+- **Two equilibria at one price (general).** For every economy with g > 1, the curvature condition and capital
+  over-accumulated without the asset, there are geometrically vanishing dividends, an initial price and an
+  initial capital stock with exactly two equilibria; both have positive bubbles, vanishing prices and capital
+  converging to the no-asset steady state. The construction needs a large fall of capital in the first period.
+- **Example with positive investment.** With alpha = 0.12, delta = 0.4, log utility when young and g = 2,
+  there are exactly two equilibria for every initial price in [0.5874, 0.5877] at initial capital 0.078, with
+  initial bubble shares in [0.0762, 0.1113] and [0.0093, 0.0522]. The proof uses interval arithmetic for the
+  first periods and an analytic lemma after that.
+
+Limits. All results are deterministic; uncertain dividends, longer lives and sunspots are not studied. The
+example is constructed, not calibrated, and is proved on one interval of initial prices; the description of all
+its equilibria (a continuum of prices with two branches, a bubbleless equilibrium inside the interval and an
+asymptotically bubbly one at the lowest price) is computed, not proved. The general construction requires
+chosen dividends, initial price and initial capital. The closest earlier work is Pham and Toda (Econometrica
+2026, and arXiv:2501.16560), who characterize all equilibria under monotone saving and correct Tirole's
+Proposition 1(c); this paper treats the case their monotone-saving assumption excludes.
+
+## How to run
+
+Python 3.11 with mpmath (`requirements.txt`). From any folder:
+
+    python3 -I code/certify_example.py
+    python3 -I code/check_analytic.py
+    python3 -I code/describe_example.py
+    python3 -I code/illustrate_theorem2.py
+
+(On Windows, `py -3 -I` in place of `python3 -I`; give the path to the program.) Each writes its output to
+`results/`. Together they take about ten minutes. `code/README.md` gives the output files, the run times and
+the statements each program supports. To rebuild the paper: `pdflatex two_equilibria_dividend_asset.tex`,
+three times, in `paper/`; the figures are drawn in the source with TikZ/pgfplots, and the reference list is
+written out in the source.
+
+## How this work was carried out
+
+The modeling work in this paper was carried out by the author with the use of two AI systems, Astra 6.3 (OpenAI)
+and Claude Fable 5.2 (Anthropic), under the author's direction and step-by-step guidance. The author chose the
+problem, directed the work at each stage, decided which results to pursue and set the standards of
+verification. Under that direction the AI systems were used to derive and check the proofs, to write the
+programs, to run the computations and to draft the text. The author has read the statements of the results and
+followed the overall structure of the proofs, but has not checked every argument line by line. The
+line-by-line verification was delegated to a second AI system, Claude Fable 5.2, which checked the arguments
+separately and corrected them where needed. The author is responsible for the content and for any errors. The
+results have not yet been peer reviewed.
+
+The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive
+Board, or IMF management.
+
+## Licence
+
+Paper, saved outputs and text: CC BY 4.0. Programs: MIT License. See `LICENSE`.
