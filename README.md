@@ -1,6 +1,6 @@
 # Two Equilibria at One Asset Price in an Overlapping-Generations Economy with Capital and a Dividend-Paying Asset
 
-Tohid Atashbar. Version 1.0, 16 December 2026. Not yet peer reviewed.
+Tohid Atashbar. Version 1.1, 18 December 2026. Not yet peer reviewed.
 DOI: https://doi.org/10.5281/zenodo.25305697 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25305698
 
 ## What this is
@@ -35,9 +35,17 @@ Limits. All results are deterministic; uncertain dividends, longer lives and sun
 example is constructed, not calibrated, and is proved on one interval of initial prices; the description of all
 its equilibria (a continuum of prices with two branches, a bubbleless equilibrium inside the interval and an
 asymptotically bubbly one at the lowest price) is computed, not proved. The general construction requires
-chosen dividends, initial price and initial capital. The closest earlier work is Pham and Toda (Econometrica
-2026, and arXiv:2501.16560), who characterize all equilibria under monotone saving and correct Tirole's
-Proposition 1(c); this paper treats the case their monotone-saving assumption excludes.
+chosen dividends, initial price and initial capital.
+
+Earlier work. Pham and Toda (Econometrica 2026, and arXiv:2501.16560) characterize all equilibria of this
+economy under monotone saving and correct Tirole's Proposition 1(c); this paper treats the case their
+monotone-saving assumption excludes. That several equilibrium paths can start from the same initial conditions
+when saving falls with the interest rate is known for the Diamond economy without an asset (Michel and de la
+Croix, Economics Letters 2000; Pham and Pham, arXiv:2510.14418, Section 3.2; the uniqueness of this equilibrium
+is the subject of de la Croix and Michel 2002, Section 1.5.2). For an exchange economy with a dividend-paying
+asset it has been noted that the return that follows a given initial asset value need not be unique (Bosi, Le
+Van and Pham, arXiv:2508.03230). What this paper adds is limited to Tirole's economy with capital and a dividend-paying
+asset, where two equilibria can share the same capital stock and the same initial asset price.
 
 ## How to run
 
@@ -57,9 +65,10 @@ written out in the source.
 ## How this work was carried out
 
 The modeling work in this paper was carried out by the author with the use of two AI systems, Astra 6.3 (OpenAI)
-and Claude Fable 5.2 (Anthropic), under the author's direction and step-by-step guidance. The author chose the
-problem, directed the work at each stage, decided which results to pursue and set the standards of
-verification. Under that direction the AI systems were used to derive and check the proofs, to write the
+and Claude Fable 5.2 (Anthropic), along with his own AI modeling tool, Economic Modeling Studio ("The Studio"),
+https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance.
+The author chose the problem, directed the work at each stage, decided which results to pursue and set the
+standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the
 programs, to run the computations and to draft the text. The author has read the statements of the results and
 followed the overall structure of the proofs, but has not checked every argument line by line. The
 line-by-line verification was delegated to a second AI system, Claude Fable 5.2, which checked the arguments
@@ -68,6 +77,19 @@ results have not yet been peer reviewed.
 
 The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive
 Board, or IMF management.
+
+## Changes in version 1.1
+
+Version 1.1 changes no result. The introduction of the paper now says that several equilibrium paths from the
+same initial conditions, when saving falls with the interest rate, are known from earlier work: Michel and de
+la Croix (2000) and Pham and Pham (2025, Section 3.2) for the Diamond economy without an asset (with de la Croix
+and Michel, 2002, Section 1.5.2, on its uniqueness), and Bosi, Le Van and Pham (2025), who note for an exchange
+economy with a dividend-paying asset that the return that follows a given initial asset value need not be
+unique. It states that what the paper adds is limited to Tirole's economy with capital and a
+dividend-paying asset, where two equilibria can share the same capital stock and the same initial asset price,
+and it thanks Ngoc-Sang Pham for pointing to earlier work on this point. The sentence of this file on the closest earlier work
+is replaced by the paragraph "Earlier work" above. The first sentence of "How this work was carried out" now
+names Economic Modeling Studio.
 
 ## Licence
 
