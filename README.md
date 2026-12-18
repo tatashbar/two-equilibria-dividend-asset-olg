@@ -1,6 +1,6 @@
 # Two Equilibria at One Asset Price in an Overlapping-Generations Economy with Capital and a Dividend-Paying Asset
 
-Tohid Atashbar. Version 1.1, 18 December 2026. Not yet peer reviewed.
+Tohid Atashbar. Version 1.2, 18 December 2026. Not yet peer reviewed.
 DOI: https://doi.org/10.5281/zenodo.25305697 (all versions). Version 1.1: https://doi.org/10.5281/zenodo.25391904 . Version 1.0: https://doi.org/10.5281/zenodo.25305698
 
 ## What this is
@@ -44,8 +44,12 @@ when saving falls with the interest rate is known for the Diamond economy withou
 Croix, Economics Letters 2000; Pham and Pham, arXiv:2510.14418, Section 3.2; the uniqueness of this equilibrium
 is the subject of de la Croix and Michel 2002, Section 1.5.2). For an exchange economy with a dividend-paying
 asset it has been noted that the return that follows a given initial asset value need not be unique (Bosi, Le
-Van and Pham, arXiv:2508.03230). What this paper adds is limited to Tirole's economy with capital and a dividend-paying
-asset, where two equilibria can share the same capital stock and the same initial asset price.
+Van and Pham, HAL working paper hal-05199274, version 4, and arXiv:2508.03230, Section 3.2). Their Remark 2 and
+Corollary 5 (online appendix) give a continuum of equilibria, with and without bubbles, when c v'(c), with v the
+utility from consumption in old age, need not be increasing, so that saving may fall with the interest rate; the
+equilibria of that continuum start from different initial asset values. What this paper adds is limited to Tirole's economy
+with capital and a dividend-paying asset, where two equilibria can share the same capital stock and the same
+initial asset price.
 
 ## How to run
 
@@ -77,6 +81,13 @@ results have not yet been peer reviewed.
 
 The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive
 Board, or IMF management.
+
+## Changes in version 1.2
+
+Version 1.2 changes no result. The account of earlier work adds that Remark 2 and Corollary 5 of Bosi, Le Van
+and Pham (HAL working paper hal-05199274, version 4, 12 December 2026) give a continuum of equilibria, with and
+without bubbles and with different initial asset values, when c v'(c) need not be increasing, so that saving may
+fall with the interest rate. The reference to that paper now cites its HAL version, with the arXiv number.
 
 ## Changes in version 1.1
 
